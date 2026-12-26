@@ -1,0 +1,17 @@
+# マイカレの通知サーバーの設定（書きかえ不要）
+name = "mycale-push"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+# 日本時間の20:00に送る（UTCでは11:00）。失敗したときだけ20:05と20:10にもう一度送る
+[triggers]
+crons = ["0,5,10 11 * * *"]
+
+[[durable_objects.bindings]]
+name = "BOX"
+class_name = "Box"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Box"]
