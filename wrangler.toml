@@ -4,9 +4,9 @@ main = "worker.js"
 compatibility_date = "2025-11-01"
 workers_dev = true
 
-# 日本時間の20:00に送る（UTCでは11:00）。失敗したときだけ20:05と20:10にもう一度送る
+# 送る時刻はマイカレ側で決める（前の版の「毎日20時」の設定は、ここで消す）
 [triggers]
-crons = ["0,5,10 11 * * *"]
+crons = []
 
 [[durable_objects.bindings]]
 name = "BOX"
